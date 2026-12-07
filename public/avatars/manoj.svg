@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="bg-manoj" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F3FF"/>
+      <stop offset="1" stop-color="#DDD6FE"/>
+    </linearGradient>
+    <linearGradient id="shirt-manoj" x1="80" y1="104" x2="80" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4338CA"/>
+      <stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="40" fill="url(#bg-manoj)"/>
+  <circle cx="80" cy="76" r="54" fill="#FFFFFF" fill-opacity="0.48"/>
+  <path d="M26 160c4-31 24-48 54-48s50 17 54 48H26Z" fill="url(#shirt-manoj)"/>
+  <rect x="69" y="88" width="22" height="24" rx="11" fill="#D59870"/>
+  <path d="M55 64c0-17 10-29 25-29s25 12 25 29c0 16-10 27-25 27S55 80 55 64Z" fill="#E3A882"/>
+  <path d="M53 56c3-16 14-27 27-27 14 0 24 10 27 27-7-8-17-12-27-12s-20 4-27 12Z" fill="#231E33"/>
+  <path d="M62 60c2.5-1.4 5.5-1.4 8 0M90 60c2.5-1.4 5.5-1.4 8 0" stroke="#231E33" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="67" cy="65" r="2.3" fill="#17152B"/>
+  <circle cx="93" cy="65" r="2.3" fill="#17152B"/>
+  <path d="M78 66v7.5c0 1.2 1 2 2 2" stroke="#B67650" stroke-width="2" stroke-linecap="round"/>
+  <path d="M73 80c4 2.2 10 2.2 14 0" stroke="#9B5D3E" stroke-width="2.3" stroke-linecap="round"/>
+</svg>

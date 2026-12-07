@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+
+# Database
+prisma/dev.db
+prisma/dev.db-journal
+
+# Env
+.env
+.env.local
+
+# Capacitor / Android
+android/
+ios/
+
+# Misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# Existing workspace folder
+Models/

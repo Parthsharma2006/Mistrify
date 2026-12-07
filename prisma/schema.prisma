@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id               String           @id @default(cuid())
+  name             String
+  email            String           @unique
+  phone            String?
+  passwordHash     String
+  role             String           @default("CUSTOMER") // CUSTOMER | PROVIDER
+  avatarUrl        String?          @db.Text
+  locality         String?          @default("Koramangala")
+  address          String?          @db.Text
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  providerProfile  ProviderProfile?
+  customerBookings Booking[]        @relation("CustomerBookings")
+  reviewsGiven     Review[]         @relation("CustomerReviews")
+  notifications    Notification[]
+}
+
+model ProviderProfile {
+  id                String    @id @default(cuid())
+  userId            String    @unique
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category          String    // plumbing | electrical
+  specialization    String
+  experienceYears   Int       @default(0)
+  skills            String    @default("[]") @db.Text
+  about             String    @default("") @db.Text
+  workingArea       String
+  serviceAddress    String    @default("") @db.Text
+  workingDays       String    @default("[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\",\"Sat\"]")
+  workingHoursStart String    @default("09:00")
+  workingHoursEnd   String    @default("19:00")
+  availableSlots    String    @default("[\"09-11\",\"11-13\",\"13-15\",\"15-17\",\"17-19\"]")
+  isOnline          Boolean   @default(true)
+  isVerified        Boolean   @default(false)
+  isDemoSeed        Boolean   @default(false)
+  latitude          Float?
+  longitude         Float?
+  completedJobs     Int       @default(0)
+  rating            Float?
+  reviewCount       Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  bookings          Booking[] @relation("ProviderBookings")
+  reviews           Review[]  @relation("ProviderReviews")
+}
+
+model Booking {
+  id                         String           @id @default(cuid())
+  bookingCode                String           @unique
+  customerId                 String
+  customer                   User             @relation("CustomerBookings", fields: [customerId], references: [id], onDelete: Cascade)
+  providerId                 String?
+  provider                   ProviderProfile? @relation("ProviderBookings", fields: [providerId], references: [id], onDelete: SetNull)
+  category                   String           // plumbing | electrical
+  problemTitle               String
+  problemDescription         String           @db.Text
+  imageUrl                   String?          @db.Text
+  scheduledDate              String           // YYYY-MM-DD
+  timeSlot                   String           // e.g. 09-11
+  timeSlotLabel              String           // e.g. 9 AM – 11 AM
+  locality                   String
+  serviceAddress             String           @db.Text
+  status                     String           @default("PENDING") // PENDING | ACCEPTED | COMPLETED | CANCELLED | DECLINED
+  declinedProviderIds        String           @default("[]")
+  reassignedFromProviderName String?
+  statusNote                 String?
+  acceptedAt                 DateTime?
+  completedAt                DateTime?
+  cancelledAt                DateTime?
+  createdAt                  DateTime         @default(now())
+  updatedAt                  DateTime         @updatedAt
+  review                     Review?
+}
+
+model Review {
+  id         String          @id @default(cuid())
+  bookingId  String          @unique
+  booking    Booking         @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  customerId String
+  customer   User            @relation("CustomerReviews", fields: [customerId], references: [id], onDelete: Cascade)
+  providerId String
+  provider   ProviderProfile @relation("ProviderReviews", fields: [providerId], references: [id], onDelete: Cascade)
+  rating     Int
+  comment    String          @default("") @db.Text
+  tags       String          @default("[]")
+  createdAt  DateTime        @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String   @db.Text
+  type      String
+  bookingId String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

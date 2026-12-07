@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --mistrify-primary: #5925DC;
+  --mistrify-primary-dark: #3B1299;
+  --mistrify-secondary: #8B5CF6;
+  --mistrify-bg: #F7F7FA;
+  --mistrify-surface: #FFFFFF;
+  --mistrify-text: #111022;
+  --mistrify-text-secondary: #64617A;
+  --mistrify-success: #0E9F6E;
+  --mistrify-error: #DC3E3E;
+  --mistrify-border: rgba(17, 16, 34, 0.08);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #EBEAF0;
+    color: var(--mistrify-text);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Mobile-first Android shell */
+.mistrify-shell {
+  min-height: 100dvh;
+  max-width: 440px;
+  margin: 0 auto;
+  background-color: var(--mistrify-bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (min-width: 520px) {
+  .mistrify-shell {
+    box-shadow:
+      0 24px 64px -12px rgba(17, 16, 34, 0.16),
+      0 0 0 1px rgba(17, 16, 34, 0.06);
+  }
+}
+
+.safe-bottom-pad {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+
+.safe-nav-bottom {
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Multi-layered luxury shadows */
+.shadow-card {
+  box-shadow:
+    0 1px 2px rgba(17, 16, 34, 0.04),
+    0 6px 20px -6px rgba(17, 16, 34, 0.06);
+}
+
+.shadow-card-hover {
+  box-shadow:
+    0 2px 6px rgba(17, 16, 34, 0.04),
+    0 14px 30px -8px rgba(89, 37, 220, 0.14);
+}
+
+.shadow-primary-btn {
+  box-shadow:
+    0 1px 2px rgba(59, 18, 153, 0.2),
+    0 10px 24px -6px rgba(89, 37, 220, 0.38);
+}
+
+.shadow-nav {
+  box-shadow: 0 -8px 30px -8px rgba(17, 16, 34, 0.08);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Opacity-only screen fade so fixed bottom nav stays pinned to viewport */
+@keyframes fadeScreenIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scalePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-screen-in {
+  animation: fadeScreenIn 200ms ease-out both;
+}
+
+.animate-scale-pop {
+  animation: scalePop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-check-draw {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: checkDraw 500ms 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="bg-suresh" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ECFDF5"/>
+      <stop offset="1" stop-color="#D1FAE5"/>
+    </linearGradient>
+    <linearGradient id="shirt-suresh" x1="80" y1="104" x2="80" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#134E4A"/>
+      <stop offset="1" stop-color="#0A2E2C"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="40" fill="url(#bg-suresh)"/>
+  <circle cx="80" cy="76" r="54" fill="#FFFFFF" fill-opacity="0.48"/>
+  <path d="M26 160c4-31 24-48 54-48s50 17 54 48H26Z" fill="url(#shirt-suresh)"/>
+  <path d="M66 112l14 13 14-13" fill="#0E9F6E" fill-opacity="0.4"/>
+  <rect x="69" y="88" width="22" height="24" rx="11" fill="#BF7F58"/>
+  <path d="M55 64c0-17 10-29 25-29s25 12 25 29c0 16-10 27-25 27S55 80 55 64Z" fill="#D1926B"/>
+  <path d="M54 57c2-16 13-26 26-26s24 10 26 26c-7-7-16-10-26-10s-19 3-26 10Z" fill="#1E1C28"/>
+  <path d="M63 60c2.5-1.4 5.5-1.4 8 0M89 60c2.5-1.4 5.5-1.4 8 0" stroke="#1E1C28" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="67" cy="65" r="2.3" fill="#17152B"/>
+  <circle cx="93" cy="65" r="2.3" fill="#17152B"/>
+  <path d="M78 66v8c0 1.2 1 2 2 2" stroke="#AE6D47" stroke-width="2" stroke-linecap="round"/>
+  <path d="M73 80c4 2.2 10 2.2 14 0" stroke="#8C4F32" stroke-width="2.3" stroke-linecap="round"/>
+</svg>
