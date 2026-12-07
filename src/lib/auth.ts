@@ -67,11 +67,18 @@ export const authOptions: NextAuthOptions = {
           token.role = dbUser.role;
           token.locality = dbUser.locality ?? "Koramangala";
           token.providerId = dbUser.providerProfile?.id ?? null;
+          token.invalid = false;
+        } else {
+          token.id = "";
+          token.invalid = true;
         }
       }
       return token;
     },
     async session({ session, token }) {
+      if (token.invalid || !token.id) {
+        return { ...session, user: undefined };
+      }
       if (session.user) {
         session.user.id = token.id as string;
         session.user.role = (token.role as string) ?? "CUSTOMER";
