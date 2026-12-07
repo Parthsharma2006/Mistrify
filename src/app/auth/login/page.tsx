@@ -4,11 +4,10 @@ import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Lock, Mail, UserCheck, Wrench, Zap } from "lucide-react";
+import { ArrowLeft, Lock, Mail } from "lucide-react";
 import { MistrifyLogo } from "@/components/shared/MistrifyLogo";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -127,77 +126,6 @@ function LoginFormContent() {
             Create an account
           </Link>
         </p>
-      </div>
-
-      {/* Clearly labeled Seeded Demo Accounts for seamless testing */}
-      <div className="mt-8 pt-6 border-t border-black/[0.06] space-y-3">
-        <div className="flex items-center justify-between">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#64617A]">
-            Quick Demo Sign-In (Seeded Data)
-          </p>
-        </div>
-
-        <div className="space-y-2.5">
-          <Card
-            interactive
-            padding="sm"
-            onClick={() => doSignIn("customer@mistrify.app", "mistrify123")}
-            className="flex items-center gap-3 w-full min-w-0"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#F1EDFD] text-[#5925DC] flex items-center justify-center shrink-0">
-              <UserCheck className="w-5 h-5" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-[#111022] truncate">
-                Aarav Mehta · Customer
-              </p>
-              <p className="text-xs text-[#64617A] truncate">
-                Koramangala · Book &amp; manage services
-              </p>
-            </div>
-            <span className="text-xs font-bold text-[#5925DC] shrink-0">Use →</span>
-          </Card>
-
-          <Card
-            interactive
-            padding="sm"
-            onClick={() => doSignIn("rajesh@mistrify.app", "mistrify123")}
-            className="flex items-center gap-3 w-full min-w-0"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#0E9F6E] flex items-center justify-center shrink-0">
-              <Wrench className="w-5 h-5" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-[#111022] truncate">
-                Rajesh Sharma · Plumber
-              </p>
-              <p className="text-xs text-[#64617A] truncate">
-                Master dashboard · Accept &amp; complete jobs
-              </p>
-            </div>
-            <span className="text-xs font-bold text-[#5925DC] shrink-0">Use →</span>
-          </Card>
-
-          <Card
-            interactive
-            padding="sm"
-            onClick={() => doSignIn("karthik@mistrify.app", "mistrify123")}
-            className="flex items-center gap-3 w-full min-w-0"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#FFFBEB] text-[#B45309] flex items-center justify-center shrink-0">
-              <Zap className="w-5 h-5" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-[#111022] truncate">
-                Karthik Rao · Electrician
-              </p>
-              <p className="text-xs text-[#64617A] truncate">
-                Master dashboard · Electrical requests
-              </p>
-            </div>
-            <span className="text-xs font-bold text-[#5925DC] shrink-0">Use →</span>
-          </Card>
-        </div>
       </div>
     </main>
   );

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { signIn, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import {
   Calendar,
@@ -32,7 +32,6 @@ export default function BookingConfirmPage() {
   const [provider, setProvider] = useState<ProviderSummary | null>(null);
   const [address, setAddress] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState("");
   const [confirmedBooking, setConfirmedBooking] = useState<BookingItem | null>(null);
 
@@ -67,17 +66,6 @@ export default function BookingConfirmPage() {
         .catch(() => {});
     }
   }, [status, address]);
-
-  async function handleDemoCustomerSignIn() {
-    setDemoLoading(true);
-    setError("");
-    await signIn("credentials", {
-      email: "customer@mistrify.app",
-      password: "mistrify123",
-      redirect: false,
-    });
-    setDemoLoading(false);
-  }
 
   async function handleConfirmBooking() {
     if (!draft || !draft.providerId || !draft.scheduledDate || !draft.timeSlot) return;
@@ -342,7 +330,7 @@ export default function BookingConfirmPage() {
                 Sign in to place your booking
               </p>
               <p className="text-xs text-[#5E5973] mt-0.5">
-                Log in or use the demo customer account so you can track status and rate the service.
+                Log in or register an account so you can track status and rate the service.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2.5">
@@ -363,15 +351,6 @@ export default function BookingConfirmPage() {
                 Register
               </LinkButton>
             </div>
-            <Button
-              variant="primary"
-              fullWidth
-              size="md"
-              loading={demoLoading}
-              onClick={handleDemoCustomerSignIn}
-            >
-              Quick Sign-In as Demo Customer (Aarav)
-            </Button>
           </Card>
         ) : session?.user?.role === "PROVIDER" ? (
           <Card className="bg-[#FEF6E6] border-[#F59E0B]/30 space-y-2">

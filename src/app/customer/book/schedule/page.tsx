@@ -55,7 +55,6 @@ export default function SchedulePage() {
   const [selectedDate, setSelectedDate] = useState(dates[0].iso);
   const [selectedSlot, setSelectedSlot] = useState<string>("");
   const [slots, setSlots] = useState<SlotState[]>([]);
-  const [usesDemo, setUsesDemo] = useState(false);
   const [localityScope, setLocalityScope] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -85,7 +84,6 @@ export default function SchedulePage() {
       .then((res) => {
         if (!active) return;
         setSlots(res.slots);
-        setUsesDemo(res.usesDemoProviders);
         setLocalityScope(res.localityScope);
         // Clear selectedSlot if unavailable on newly picked date
         if (selectedSlot) {
@@ -271,11 +269,11 @@ export default function SchedulePage() {
             </div>
           )}
 
-          {usesDemo && (
+          {!loading && slots.length > 0 && slots.every((s) => !s.available) && (
             <div className="rounded-2xl bg-[#F2EEFC] border border-[#E2D9F9] px-3.5 py-2.5 flex items-start gap-2 text-[11px] text-[#5B5670]">
               <Info className="w-4 h-4 text-[#5925DC] shrink-0 mt-0.5" />
               <span>
-                Availability reflects live schedules from registered &amp; seeded local professionals in {locality}.
+                No Masters are currently online for this slot in {locality}. Try another date or check back soon.
               </span>
             </div>
           )}
@@ -295,7 +293,7 @@ export default function SchedulePage() {
             disabled={!selectedSlot}
             onClick={handleFindPros}
           >
-            Find Professionals
+            Find Masters
           </Button>
         </div>
       </main>

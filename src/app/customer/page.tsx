@@ -46,10 +46,16 @@ export default function CustomerHomePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [recentBookings, setRecentBookings] = useState<BookingItem[]>([]);
   const [loadingBookings, setLoadingBookings] = useState(false);
+  const [greeting, setGreeting] = useState("Welcome");
 
   useEffect(() => {
     const savedLoc = window.localStorage.getItem("mistrify_locality");
     if (savedLoc) setLocality(savedLoc);
+
+    const hour = new Date().getHours();
+    if (hour < 12) setGreeting("Good morning");
+    else if (hour < 17) setGreeting("Good afternoon");
+    else setGreeting("Good evening");
   }, []);
 
   useEffect(() => {
@@ -75,13 +81,6 @@ export default function CustomerHomePage() {
       await apiClient.updateCustomerMe({ locality: locName }).catch(() => {});
     }
   }
-
-  const greeting = useMemo(() => {
-    const hour = new Date().getHours();
-    if (hour < 12) return "Good morning";
-    if (hour < 17) return "Good afternoon";
-    return "Good evening";
-  }, []);
 
   const firstName = session?.user?.name?.split(" ")[0];
 

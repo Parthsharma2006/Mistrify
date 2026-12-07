@@ -40,11 +40,13 @@ export async function GET(req: Request) {
       : providers;
     const pool = localProviders.length > 0 ? localProviders : providers;
 
-    const now = new Date();
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
-      now.getDate()
-    ).padStart(2, "0")}`;
-    const currentHour = now.getHours();
+    // Evaluate current India Standard Time (UTC+5:30) consistently across local & cloud servers
+    const istNow = new Date(Date.now() + 330 * 60 * 1000);
+    const todayStr = `${istNow.getUTCFullYear()}-${String(istNow.getUTCMonth() + 1).padStart(
+      2,
+      "0"
+    )}-${String(istNow.getUTCDate()).padStart(2, "0")}`;
+    const currentHour = istNow.getUTCHours();
 
     const slots = TIME_SLOTS.map((slot) => {
       const isPastToday = date === todayStr && slot.startHour + 1 <= currentHour;
